@@ -1,0 +1,1 @@
+const ADMIN_PASSWORD = "06_feb_2010";

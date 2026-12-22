@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+            content="Explore workout sessions and share member workout videos.">
+        <title>Workout Sessions | Oak Tree's project</title>
+        <link rel="stylesheet" href="style.css?v=5">
+    </head>
+    <body>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">
+                <img src="Healthy Digital Habits Initiative.png"
+                    alt="Healthy Digital Habits Initiative">
+            </a>
+            <a href="index.html">Home</a>
+            <a href="index.html#leaderboard">Leaderboard</a>
+            <a href="workoutsessions.html" aria-current="page">
+                Workout Sessions
+            </a>
+            <a href="workoutsessions-admin.html">Admin Video Review</a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <main>
+            <section class="hero workout-sessions-hero"
+                id="workout-sessions">
+                <div class="hero-content">
+                    <h1>Workout Sessions</h1>
+                    <p>Move at your pace. Share your progress with the
+                        community.</p>
+                </div>
+            </section>
+
+            <section class="upload-section" id="upload">
+                <div class="daily-description-card">
+                    <h2>Daily description</h2>
+                    <form id="dailyDescriptionGateForm">
+                        <div class="upload-field">
+                            <label for="dailyDescriptionPassword">
+                                Admin password
+                            </label>
+                            <div class="password-input-row">
+                                <input id="dailyDescriptionPassword"
+                                    type="password"
+                                    autocomplete="current-password" required>
+                                <button
+                                    class="secondary-btn"
+                                    id="dailyDescriptionPasswordToggle"
+                                    type="button" aria-pressed="false"
+                                    aria-controls="dailyDescriptionPassword">
+                                    Show password
+                                </button>
+                            </div>
+                        </div>
+                        <div class="admin-auth-actions">
+                            <button class="secondary-btn"
+                                id="unlockDailyDescription" type="submit">
+                                Unlock editing
+                            </button>
+                            <button class="secondary-btn"
+                                id="lockDailyDescription" type="button"
+                                hidden>Lock editing</button>
+                        </div>
+                    </form>
+                    <label class="visually-hidden"
+                        for="dailyDescription">Daily workout description</label>
+                    <textarea id="dailyDescription" maxlength="1000" readonly
+                        aria-describedby="dailyDescriptionHelp"
+                        placeholder="Write today's workout description..."></textarea>
+                    <p class="muted small" id="dailyDescriptionHelp">
+                        This description is shared across devices. Enter the
+                        admin password to edit it. This page-only password check
+                        can be bypassed and does not secure the database.
+                    </p>
+                    <button class="secondary-btn" id="saveDailyDescription"
+                        type="button" hidden>Save description</button>
+                    <p class="form-message" id="dailyDescriptionMessage"
+                        role="status" aria-live="polite"></p>
+                </div>
+                <h2>Share a workout video</h2>
+                <p class="muted">
+                    Upload your workout to one of the member video sections.
+                    Videos are stored privately online for authorized admins.
+                    Leaderboard points sync across devices.
+                </p>
+
+                <form id="uploadForm">
+                    <div class="upload-field">
+                        <label for="videoTitle">Video title</label>
+                        <input id="videoTitle" type="text"
+                            placeholder="Give your video a title"
+                            maxlength="100" required>
+                    </div>
+
+                    <div class="upload-field">
+                        <label for="videoDescription">
+                            Description <span class="muted">(optional)</span>
+                        </label>
+                        <textarea id="videoDescription"
+                            placeholder="Tell us about your workout..."
+                            maxlength="500"></textarea>
+                    </div>
+
+                    <div class="upload-field">
+                        <label for="memberName">Member name</label>
+                        <input id="memberName" type="text"
+                            placeholder="Enter your leaderboard name"
+                            maxlength="100" autocomplete="name" required
+                            aria-describedby="memberNameHelp">
+                        <p class="muted small" id="memberNameHelp">
+                            Must match your name on the leaderboard to receive
+                            10 points for this upload.
+                        </p>
+                    </div>
+
+                    <div class="upload-field">
+                        <label for="memberSection">Member video section</label>
+                        <select id="memberSection" required>
+                            <option value>Choose a section</option>
+                        </select>
+                    </div>
+
+                    <div class="upload-field">
+                        <span class="upload-label" id="videoFileLabel">
+                            Video file
+                        </span>
+                        <div class="upload-dropzone" id="videoDropzone">
+                            <input id="videoFile" class="visually-hidden"
+                                type="file"
+                                accept="video/mp4,video/quicktime,video/webm,.mp4,.mov,.webm"
+                                aria-labelledby="videoFileLabel"
+                                aria-describedby="videoFileHelp">
+                            <span class="upload-icon"
+                                aria-hidden="true">↑</span>
+                            <p class="dropzone-title">
+                                Drag and drop your video here
+                            </p>
+                            <p class="muted small">or</p>
+                            <label for="videoFile" class="choose-video-btn"
+                                id="chooseVideoBtn" role="button"
+                                tabindex="0">Choose a video</label>
+                            <p class="muted small" id="videoFileHelp">
+                                MP4, MOV or WebM · Maximum 1GB · Maximum 60
+                                seconds - 1 minute recommended.
+                            </p>
+                            <p class="selected-video" id="selectedVideoName"
+                                aria-live="polite">No video selected</p>
+                            <button type="button" class="clear-video-btn"
+                                id="clearVideoBtn" hidden>Remove video</button>
+                        </div>
+                    </div>
+
+                    <video id="preview" controls playsinline hidden></video>
+
+                    <button type="submit" id="submitBtn" class="primary-btn">
+                        Submit video
+                    </button>
+
+                    <p id="uploadMessage" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+
+        <section class="website-contents" id="about-website"
+            aria-label="Website information">
+            <div class="footer-sub">
+                <div>
+                    <h4>Supports</h4>
+                    <ul>
+                        <li><a
+                                href="index.html#leaderboard">Leaderboard</a></li>
+                        <li><a href="workoutsessions.html">Workout
+                                Sessions</a></li>
+                        <li><a href="aboutus.html">About Us</a></li>
+                        <li><a href="contact.html">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Teams</h4>
+                    <ul>
+                        <li>Member 1</li>
+                        <li>Member 2</li>
+                        <li>Member 3</li>
+                        <li>Member 4</li>
+                    </ul>
+                </div>
+                <div>
+                    <h4>Contact Us</h4>
+                    <ul>
+                        <li><a href="mailto:heinnayoak6@teachersucenter.com">
+                                heinnayoak6@teachersucenter.com
+                            </a></li>
+                        <li><a
+                                href="mailto:naingaungkhant108@teachersucenter.com">
+                                naingaungkhant108@teachersucenter.com
+                            </a></li>
+
+                        <li><a href="mailto:thoonmyintms10@teachersucenter.com">
+                                thoonmyintms10@teachersucenter.com
+                            </a></li>
+                        <li><a
+                                href="mailto:nawnaemoothaw6@teachersucenter.com">
+                                nawnaemoothaw6@teachersucenter.com
+                            </a></li>
+                        <li><a href="mailto:eainthmuuset@teachersucenter.com">
+                                eainthmuuset@teachersucenter.com
+                            </a></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <p class="footer-copyright">
+                    Copyright &copy; 2026. All rights reserved.
+                    <span class="footer-developed">Developed by <a
+                            href="mailto:tkhantnyar00@gmail.com">Duck</a></span>
+                </p>
+                <ul class="footer-links" aria-label="Legal">
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Use</a></li>
+                    <li><a href="/legal">Legal</a></li>
+                </ul>
+            </div>
+        </footer>
+        <script defer
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script defer src="supabase-client.js?v=2"></script>
+        <script defer src="script.js?v=3"></script>
+        <script defer src="admin-password.js"></script>
+        <script defer
+            src="https://cdn.jsdelivr.net/npm/tus-js-client@4/dist/tus.min.js"></script>
+        <script defer src="video-upload.js?v=3"></script>
+    </body>
+</html>

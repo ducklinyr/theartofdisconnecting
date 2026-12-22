@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description"
+            content="Admin-only workout video review page.">
+        <meta name="robots" content="noindex, nofollow">
+        <title>Workout Sessions (Admin Only) | Oak Tree's project</title>
+        <link rel="stylesheet" href="style.css?v=5">
+    </head>
+    <body>
+        <nav class="navbar" aria-label="Main navigation">
+            <a href="index.html" class="logo">
+                <img src="Healthy Digital Habits Initiative.png"
+                    alt="Healthy Digital Habits Initiative">
+            </a>
+            <a href="index.html">Home</a>
+            <a href="index.html#leaderboard">Leaderboard</a>
+            <a href="workoutsessions.html">Workout Sessions</a>
+            <a href="workoutsessions-admin.html" aria-current="page">
+                Admin Video Review
+            </a>
+            <a href="aboutus.html">About Us</a>
+            <a href="contact.html">Contact Us</a>
+        </nav>
+
+        <main>
+            <section class="hero workout-sessions-hero">
+                <div class="hero-content">
+                    <h1>Workout Sessions (Admin Only)</h1>
+                    <p>Review videos shared in private online storage.</p>
+                </div>
+            </section>
+
+            <section class="upload-section admin-gate-section">
+                <h2>Admin access</h2>
+                <p class="muted">
+                    Sign in with an authorized Supabase admin account.
+                </p>
+                <p class="privacy-notice">
+                    Uploaded videos are private. Only authorized admin accounts
+                    can view or remove them.
+                </p>
+                <form id="adminGateForm">
+                    <div class="upload-field">
+                        <label for="adminGateEmail">Admin email</label>
+                        <input id="adminGateEmail" type="email"
+                            autocomplete="username" required>
+                    </div>
+                    <div class="upload-field">
+                        <label for="adminGatePassword">Password</label>
+                        <div class="password-input-row">
+                            <input id="adminGatePassword" type="password"
+                                autocomplete="current-password" required>
+                            <button id="passwordVisibilityToggle"
+                                class="secondary-btn" type="button"
+                                aria-pressed="false"
+                                aria-controls="adminGatePassword">
+                                Show password
+                            </button>
+                        </div>
+                    </div>
+                    <div class="admin-auth-actions">
+                        <button class="secondary-btn" type="submit"
+                            id="adminSignInButton">
+                            Sign in
+                        </button>
+                        <button class="secondary-btn" id="adminLockButton"
+                            type="button" hidden>Sign out</button>
+                    </div>
+                </form>
+                <p id="adminGateMessage" class="form-message" role="status"
+                    aria-live="polite"></p>
+            </section>
+
+            <div id="adminVideoGalleries" hidden></div>
+        </main>
+
+        <footer class="site-footer">
+            <div class="footer-container">
+                <p class="footer-copyright">
+                    Copyright &copy; 2026. All rights reserved.
+                    <span class="footer-developed">Developed by <a
+                            href="mailto:tkhantnyar00@gmail.com">Duck</a></span>
+                </p>
+
+                <ul class="footer-links" aria-label="Legal">
+                    <li><a href="/privacy">Privacy Policy</a></li>
+                    <li><a href="/terms">Terms of Use</a></li>
+                    <li><a href="/legal">Legal</a></li>
+                </ul>
+            </div>
+        </footer>
+
+        <script defer
+            src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script defer src="supabase-client.js?v=2"></script>
+        <script defer src="script.js?v=3"></script>
+        <script defer src="admin-video-review.js?v=4"></script>
+    </body>
+</html>
